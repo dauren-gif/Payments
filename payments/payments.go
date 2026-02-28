@@ -49,13 +49,11 @@ return id
 // Возвращает:
 // - Ничего не возвращает
 func(p PaymentModule)Cancel(id int){
-	p.paymentMethod.Cancel(id)
-
 	info, ok := p.paymentsInfo[id]
 	if !ok {
 		return
 	}
-
+	p.paymentMethod.Cancel(id)
 	info.Cancelled = true //поменялась копия
 	p.paymentsInfo[id] = info //перезаписали и изменили оригинал
 }
@@ -84,5 +82,5 @@ func(p PaymentModule)AllInfo()map[int]PaymentInfo {
 	for k, v := range p.paymentsInfo {
 		tempMap[k] = v 
 	}
-	return tempMap //возвращается мапа где указатель направлен на копию данных 
+	return tempMap //возвращается копия мапы которая указывает на копию данных 
 }
